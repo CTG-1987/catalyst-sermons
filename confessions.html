@@ -116,9 +116,9 @@ function mk(r,o){
   if(o.church){var c=el('span','rch');if(o.churchUrl&&o.churchUrl[r[1]]){var a=el('a',null,CH[r[1]]);a.href=o.churchUrl[r[1]];c.appendChild(a);}else c.textContent=CH[r[1]];top.appendChild(c);}
   card.appendChild(top);
   var t=el('div','rt');
-  if(r[3]){var a2=el('a',null,r[2]||'(untitled)');a2.href=r[3];a2.target='_blank';a2.rel='noopener';t.appendChild(a2);}else t.textContent=r[2]||'(untitled)';
+  var spu=SPON&&r[8]?base+'s/'+r[8]+'.html':'';if(spu){var a2=el('a',null,r[2]||'(untitled)');a2.href=spu;t.appendChild(a2);}else if(r[3]){var a2=el('a',null,r[2]||'(untitled)');a2.href=r[3];a2.target='_blank';a2.rel='noopener';t.appendChild(a2);}else t.textContent=r[2]||'(untitled)';
   if(!r[6])t.appendChild(el('span','tag','other upload'));
-  if(r[8]&&SPON){var dl=el('a','det','Details');dl.href=base+'s/'+r[8]+'.html';t.appendChild(dl);}
+  if(r[8]&&SPON&&r[3]){var dl=el('a','det',/(?:youtube\.com|youtu\.be)\//.test(r[3])?'YouTube':'Source');dl.href=r[3];dl.target='_blank';dl.rel='noopener';t.appendChild(dl);}
   card.appendChild(t);
   if(o.pastor!==false&&r[4])card.appendChild(el('div','rm','Pastor: '+r[4]));
   if(r[5]){var d=el('div','rm','Scripture: ');d.appendChild(el('span','scr',r[5]));card.appendChild(d);}

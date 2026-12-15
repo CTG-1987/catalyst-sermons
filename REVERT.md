@@ -158,3 +158,12 @@ Flag in network.json: "enable_page_search": true|false.
 Set "enable_page_search": false in network.json, rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. Every page returns byte-identical to before (apart from the build time) and page-search.js is removed. Weekly rebuilds use the same flag.
 ### Full undo of the code
 Copy the files from backups/page-search-2026-12-15/ back over scripts/ (pages_common.py, church_pages.py, preacher_pages.py, confessions_index.py, series_pages.py, sermon_pages.py, site_extras.py) and network.json, rebuild and push. These seven files are identical copies of the Harvest ones; restore both networks together if you undo the code.
+
+
+## Title opens the sermon page (flag enable_title_to_sermon_page, added 2026-12-15)
+What it does: a sermon's TITLE links to its own page (s/<slug>.html) on the main list (site_template/app.js, patched at build time by build_site.py), church pages, preacher pages, standards page (pages_common.py) and the Bible passages page (bible_passages.py), whenever a sermon page exists (same test the old "Details" link used). The old "Details" link becomes a small original-source link ("YouTube" for YouTube links, otherwise "Source"). Sermons without a page keep the old title link. Series pages and page-search results already linked to the sermon page. site_template/app.js and all data files are untouched. METADATA ONLY, no transcripts.
+Flag in network.json: "enable_title_to_sermon_page": true|false (also needs enable_sermon_pages).
+### Turn it off
+Set "enable_title_to_sermon_page": false in network.json, rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. Every page returns byte-identical to before (apart from the build time). Weekly rebuilds use the same flag.
+### Full undo of the code
+Copy the files from backups/title-link-2026-12-15/ back over scripts/ (pages_common.py, build_site.py, bible_passages.py, site_extras.py) and network.json, rebuild and push. pages_common.py, bible_passages.py and site_extras.py are identical copies of the Harvest ones; restore both networks together if you undo the code.
