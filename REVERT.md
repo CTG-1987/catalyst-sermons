@@ -134,3 +134,19 @@ downloaded Dec 15 2026 to /workspace/people-church-work/arc/. They are the CRC/R
 copyrighted translations/works, so NO standard text is stored or shown: the site only links to ARC's PDF at #page=N and states the page number. Page numbers are physical PDF pages found by scanning each PDF
 (Lord's Day headings, "N Q." markers, "Article N", Canons "The ... Main Point" headings). To refresh after ARC replaces a PDF: re-download, re-run the scan (scripts in /workspace/people-church-work/pagemap2.py + mk_cl.py), and rebuild.
 Great Lakes Catechism is detected only when named ("Great Lakes Catechism").
+
+
+---
+
+## Visit counting with GoatCounter (added Dec 15 2026): flag and how to undo
+
+Flag: "enable_goatcounter": true and "goatcounter_code": "harvestsermons" (Catalyst: network.json). Dashboard: https://harvestsermons.goatcounter.com/ (account owned by the site owner; one code covers every network site, the stats keep each site apart by the page path, e.g. /catalyst-sermons/...).
+What it adds: just before </body> on every generated page (main page, Bible passages, preachers, churches, series, standards and every s/<id>.html) one tiny inline script plus
+<script data-goatcounter="https://harvestsermons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>. GoatCounter sets no cookies and shows no banner. Nothing else is added.
+Your own visits: open https://ctg-1987.github.io/catalyst-sermons/#toggle-goatcounter once on each browser/device. An alert says whether counting is now off or on for that browser (it toggles localStorage 'skipgc' = 't'; count.js skips counting then).
+localStorage belongs to the origin (ctg-1987.github.io), so one toggle covers both the Harvest and Catalyst sites in that browser.
+Code: scripts/pages_common.py (gc_snippet, GC_TAG, page()), scripts/sermon_pages.py (s/ pages), scripts/site_extras.py (sets GC_TAG), main page and passages page in scripts/build_site.py. Backups of the files before the change: backups/goatcounter-2026-12-15/.
+### Turn it off
+Set "enable_goatcounter": false in network.json, rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. Every page returns byte-identical to before (no script). Weekly rebuilds use the same flag, so they keep it off.
+### Full undo of the code
+Copy the files from backups/goatcounter-2026-12-15/ back over scripts/ (and the config file), rebuild and push. Past visit data stays in the GoatCounter account (delete the site there if wanted).

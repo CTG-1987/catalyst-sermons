@@ -96,6 +96,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 <footer>Series are taken from what each church publishes; tap a series to see its sermons in order.</footer>
 <script>function op(){var h=decodeURIComponent((location.hash||'').replace(/^#/,'')),e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}}window.addEventListener('hashchange',op);op();</script>
 <script src="scripture-links.js?v=3cb7cfd6" defer></script><script src="confession-links.js?v=5d7cf356" data-conf="confessions.html" defer></script>
+<script>try{if(location.hash==='#toggle-goatcounter'){if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');alert('GoatCounter: counting is now ON for this browser.');}else{localStorage.setItem('skipgc','t');alert('GoatCounter: counting is now OFF for this browser. Your visits are not counted.');}}}catch(e){}</script><script data-goatcounter="https://harvestsermons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>
