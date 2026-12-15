@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Haven Reformed Church — Catalyst Network Sermons (ARC)</title>
+<style>
+:root{--bg:#f5f8f8;--card:#fdfefe;--ink:#1f2a2e;--muted:#5d6a6f;--line:#d9e3e5;--accent:#22596b;--soft:#e0edf0;--link:#1d5466}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+header.site{background:linear-gradient(135deg,#173847,#22596b 60%,#2f7a8f);color:#fff;padding:24px 20px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}header.site .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
+h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:600;font-size:clamp(1.4rem,3.2vw,2.1rem);margin:0 0 8px;line-height:1.2}
+header.site a{color:#fff}.back{display:inline-block;margin-top:6px;padding:8px 0;font-size:.95rem}
+.stats{font-size:.92rem;opacity:.95}
+main{padding:18px 0 40px}h2{font-family:Georgia,serif;font-size:1.2rem;margin:20px 0 10px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctl label{font-size:.92rem;display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;max-width:100%}
+.ctl select{flex:1;min-width:0;width:100%}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:44px;max-width:100%}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.grid.ch{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+.grid.ch .wide{grid-column:span 2}
+.pb{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:center;line-height:1.2}
+.pb .pl{font-size:.92rem;font-weight:600}.pb .pn{font-size:.74rem;color:var(--muted)}
+.pb:disabled{opacity:.38;cursor:default}
+.pb.on{background:var(--accent);border-color:var(--accent);color:#fff}.pb.on .pn{color:#fff}
+.pb.wide{width:100%}#oth .pb{max-width:340px;flex-direction:row;gap:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9a05b;outline-offset:2px}
+.sub{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.rtop{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.84rem;color:var(--muted)}.rd{font-variant-numeric:tabular-nums}
+.rt{font-weight:600;margin:2px 0;overflow-wrap:anywhere}.rm{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.hint{color:var(--muted);font-size:.92rem}
+button.more{font:inherit;cursor:pointer;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);margin:6px 0}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
+@media (max-width:700px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(3,1fr)}.grid.ch{grid-template-columns:repeat(5,1fr)}}
+
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nav a{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;min-height:40px}
+.nav a.cur{background:#fff;color:var(--accent)}
+.plist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.pitem .n{font-size:.8rem;color:var(--muted);white-space:nowrap;text-align:right}
+.pitem:hover{border-color:var(--accent)}
+.kv{color:var(--muted);font-size:.9rem;margin:3px 0}
+.kv b{color:var(--ink)}
+input.q{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:44px;width:100%;background:#fff;color:var(--ink)}
+.ev{font-size:.8rem;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px}
+.links a{margin-right:14px;display:inline-block;padding:8px 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.tbl th,table.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rch a{color:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs .pb{flex:1 1 150px;min-height:52px}
+.grid.hd{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.grid.hd .wide{grid-column:span 2}
+@media (max-width:700px){.grid.hd{grid-template-columns:repeat(5,1fr)}.plist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<p class="eyebrow">Sermon Archive · Michigan Catalyst Network</p>
+<h1>Haven Reformed Church</h1>
+<div class="stats"><b>0</b> sermons</div>
+<a class="back" href="../">← Back to the sermon archive</a>
+<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html" class="cur" aria-current="page">Churches</a><a href="../confessions.html">Reformed standards</a></nav>
+</div></header>
+<main class="wrap">
+<p class="links"><a href="https://www.haven-church.org/" target="_blank" rel="noopener">Website</a></p><p class="kv">Kalamazoo, MI</p><p class="kv">Wix site says services are &quot;in person and online&quot; but links no sermon video/audio feed in its HTML. Candidate YouTube channel is unverified; not collected until confirmed.</p><h2>Sermons</h2><p class="hint">No sermons from this church are in the archive yet.</p>
+</main>
+<footer>Sermons come from the church’s public website, YouTube channel or podcast feed; pastor and scripture are shown only when the source lists them.</footer>
+<script src="../scripture-links.js?v=3cb7cfd6" defer></script>
+</body>
+</html>

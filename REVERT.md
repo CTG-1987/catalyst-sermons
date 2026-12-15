@@ -74,3 +74,33 @@ Flag in `network.json`: `"enable_bible_passages": true`. Metadata only; nothing 
 - Undo: set the flag to false (or delete the key) and rebuild: `cd /workspace/catalyst-sermons && venv/bin/python scripts/build_site.py`. The build deletes `passages.html` and the header link; then commit and push the site repo (`git add -A && git commit -m "Remove passages page" && git push origin main`).
 - Files changed: `scripts/build_site.py` (one block after the years list, one line in the template replacements, one write after index.html), `site_template/index.html` (one placeholder line), `network.json` (flag). Backups from just before: `backups/passages-features-2026-12-14/`.
 - Visitor-facing summary of the whole site: `/workspace/catalyst-sermons/FEATURES.md`.
+
+
+---
+
+## Preacher pages, church pages, Reformed standards index and scripture links (added Dec 15 2026): flags and how to undo
+
+Flags in network.json (all independent; each off = nothing is written and the files are deleted on the next build):
+  "enable_preacher_pages": true     -> preachers.html (index + one section per preacher at preachers.html#<slug>)
+  "enable_church_pages": true       -> churches.html + churches/<church>.html (one page per directory church)
+  "enable_confessions_index": true  -> confessions.html, built only when at least one sermon names a Reformed standard (otherwise the page is not written)
+  "enable_scripture_links": true    -> scripture-links.js (every scripture reference becomes a tap target with an NIV / ESV sheet that opens BibleGateway in a new tab)
+Metadata only: nothing here touches transcripts, captions or the guard. No Bible text is stored. sermon_index.json is only read.
+
+Code (standard library only; identical copies in /workspace/harvest-sermons/scripts/): scripts/site_extras.py (orchestrator, called once from build_site.py), preacher_pages.py,
+church_pages.py, confessions_index.py, pages_common.py, scripture_links.py. bible_passages.py gained two optional arguments and a .scr class on its scripture line.
+Hand-reviewed data file: enrichment/preacher_aliases.json (exclude / map / merge lists; delete an entry to undo a merge). Logs written on every build:
+enrichment/people_merge_log.json and enrichment/people_church_confessions_report.json.
+
+### Turn one feature off
+1. Set its flag to false (or delete the key) in network.json.
+2. Rebuild + publish (scripts/weekly.sh does the same on Monday): cd /workspace/catalyst-sermons && venv/bin/python scripts/build_site.py && venv/bin/python scripts/check_isolation.py
+   cd /workspace/catalyst-sermons-site && git add -A && git commit -m "Turn off <feature>" && git pull --ff-only && git push origin main
+   The build deletes that feature's files and its header links.
+
+### Full undo of the code
+Backups from just before: backups/people-church-confessions-2026-12-15/ (scripts/, site_template/, network.json, FEATURES.md, REVERT.md, README.md, previous index.html and passages.html).
+Restore scripts/build_site.py and scripts/bible_passages.py from there, delete scripts/{site_extras,preacher_pages,church_pages,confessions_index,pages_common,scripture_links}.py and
+enrichment/preacher_aliases.json, remove the four flags, rebuild, then in the site repo delete preachers.html churches.html churches/ confessions.html scripture-links.js and publish.
+Files changed in build_site.py: a per-entry list _recs.append(...) in the rows loop, one try-block before the Bible passage block (calls site_extras.run), two arguments to
+bible_passages.build_page, the extra link row (PG_LINK) and a script tag added to index.html just before it is written.

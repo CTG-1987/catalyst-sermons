@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sermons on the Reformed standards — Catalyst Network Sermons (ARC)</title>
+<style>
+:root{--bg:#f5f8f8;--card:#fdfefe;--ink:#1f2a2e;--muted:#5d6a6f;--line:#d9e3e5;--accent:#22596b;--soft:#e0edf0;--link:#1d5466}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+header.site{background:linear-gradient(135deg,#173847,#22596b 60%,#2f7a8f);color:#fff;padding:24px 20px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}header.site .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 6px}
+h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:600;font-size:clamp(1.4rem,3.2vw,2.1rem);margin:0 0 8px;line-height:1.2}
+header.site a{color:#fff}.back{display:inline-block;margin-top:6px;padding:8px 0;font-size:.95rem}
+.stats{font-size:.92rem;opacity:.95}
+main{padding:18px 0 40px}h2{font-family:Georgia,serif;font-size:1.2rem;margin:20px 0 10px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctl label{font-size:.92rem;display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;max-width:100%}
+.ctl select{flex:1;min-width:0;width:100%}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:44px;max-width:100%}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.grid.ch{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+.grid.ch .wide{grid-column:span 2}
+.pb{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:center;line-height:1.2}
+.pb .pl{font-size:.92rem;font-weight:600}.pb .pn{font-size:.74rem;color:var(--muted)}
+.pb:disabled{opacity:.38;cursor:default}
+.pb.on{background:var(--accent);border-color:var(--accent);color:#fff}.pb.on .pn{color:#fff}
+.pb.wide{width:100%}#oth .pb{max-width:340px;flex-direction:row;gap:8px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9a05b;outline-offset:2px}
+.sub{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px}
+.rtop{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.84rem;color:var(--muted)}.rd{font-variant-numeric:tabular-nums}
+.rt{font-weight:600;margin:2px 0;overflow-wrap:anywhere}.rm{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.hint{color:var(--muted);font-size:.92rem}
+button.more{font:inherit;cursor:pointer;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);margin:6px 0}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
+@media (max-width:700px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(3,1fr)}.grid.ch{grid-template-columns:repeat(5,1fr)}}
+
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nav a{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;min-height:40px}
+.nav a.cur{background:#fff;color:var(--accent)}
+.plist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.pitem .n{font-size:.8rem;color:var(--muted);white-space:nowrap;text-align:right}
+.pitem:hover{border-color:var(--accent)}
+.kv{color:var(--muted);font-size:.9rem;margin:3px 0}
+.kv b{color:var(--ink)}
+input.q{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:44px;width:100%;background:#fff;color:var(--ink)}
+.ev{font-size:.8rem;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px}
+.links a{margin-right:14px;display:inline-block;padding:8px 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.tbl th,table.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rch a{color:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs .pb{flex:1 1 150px;min-height:52px}
+.grid.hd{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.grid.hd .wide{grid-column:span 2}
+@media (max-width:700px){.grid.hd{grid-template-columns:repeat(5,1fr)}.plist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<p class="eyebrow">Sermon Archive · Michigan Catalyst Network</p>
+<h1>Sermons on the Reformed standards</h1>
+<div class="stats"><b>3</b> sermons name a Reformed standard &middot; Heidelberg Catechism <b>3</b></div>
+<a class="back" href="./">← Back to the sermon archive</a>
+<nav class="nav" aria-label="Archive pages"><a href="passages.html">Bible passages</a><a href="preachers.html">Preachers</a><a href="churches.html">Churches</a><a href="confessions.html" class="cur" aria-current="page">Reformed standards</a></nav>
+</div></header>
+<main class="wrap">
+<h2>Regular sermons by church</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>Church</th><th class="num">Heidelberg</th></tr></thead><tbody><tr><td>Vriesland Reformed Church</td><td class="num">2</td></tr><tr><td>Trinity Reformed Church</td><td class="num">1</td></tr></tbody></table></div>
+<div class="card ctl" role="group" aria-label="Filters" style="margin-top:16px">
+<label for="chsel" style="gap:8px">Church <select id="chsel"><option value="">All churches</option></select></label>
+<label for="incl"><input type="checkbox" id="incl"> Include upcoming &amp; other uploads</label>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<section id="grid"></section>
+<section id="results" aria-live="polite"></section>
+</main>
+<footer>Only explicit references in a sermon’s title, scripture/notes or description are counted (for example “Lord’s Day 12”, “Heidelberg Catechism”, “Belgic Confession, Articles 3–6”). A Lord’s Day is never guessed from a scripture passage, and transcripts are not used to build this index. A sermon that names a standard without a number is listed under “unnumbered”. None found yet for: Belgic Confession; Canons of Dort; Belhar Confession.</footer>
+<script>var D={"c":["Hager Park Church","The Table Church","Vriesland Reformed Church","Discovering Christ Church","Fellowship Reformed Church (Hudsonville)","Trinity Reformed Church","First Reformed Church (Fremont)","Coopersville Reformed Church","Jamestown Reformed Church","Rockford Reformed Church","First Reformed Church (Portage)","Grace of God International Mission Church","Forest Grove Reformed Church","Orchard Hill Reformed Church","Fourth Reformed Church","Corinth Reformed Church","Lifeline Community Church","Fellowship Reformed Church (Muskegon)","Community Reformed Church (Zeeland)","Spring Valley Reformed Church","Remembrance Reformed Church","First Reformed Church (Grand Haven)","Haven Reformed Church"],"r":[[20261115,5,"Sunday Service | November 15, 2026","https://www.youtube.com/watch?v=eXzwO3qTob4","Pastor Emmett M. Brown","",1,0,[0],"description: “ovet.\" The closing message in our Heidelberg Catechism…”"],[20211215,2,"The Heidelberg Catechism: Gratitude, Part 2 // Matthew 5:17-20","https://www.youtube.com/watch?v=6jf-31qHy9g","","Matthew 5:17-20",1,1,[0],"title: “The Heidelberg Catechism: Gratitude, Part 2 // M”"],[20211215,2,"The Heidelberg Catechism: Gratitude, Part 3 // Luke 18:9-14 & Matthew 6:913","https://www.youtube.com/watch?v=KgpTgCTI8Qs","","Luke 18:9-14",1,1,[0],"title: “The Heidelberg Catechism: Gratitude, Part 3 // L”"]],"s":[["HC","Heidelberg Catechism"]],"ha":[18,9,17,15],"cu":{"0":"churches/hager-park-church.html","1":"churches/the-table-church.html","2":"churches/vriesland-reformed-church.html","3":"churches/discovering-christ-church.html","4":"churches/fellowship-reformed-church-hudsonville.html","5":"churches/trinity-reformed-church.html","6":"churches/first-reformed-church-fremont.html","7":"churches/coopersville-reformed-church.html","8":"churches/jamestown-reformed-church.html","9":"churches/rockford-reformed-church.html","10":"churches/first-reformed-church-portage.html","11":"churches/grace-of-god-international-mission-church.html","12":"churches/forest-grove-reformed-church.html","13":"churches/orchard-hill-reformed-church.html","14":"churches/fourth-reformed-church.html","15":"churches/corinth-reformed-church.html","16":"churches/lifeline-community-church.html","17":"churches/fellowship-reformed-church-muskegon.html","18":"churches/community-reformed-church-zeeland.html","19":"churches/spring-valley-reformed-church.html","20":"churches/remembrance-reformed-church.html","21":"churches/first-reformed-church-grand-haven.html","22":"churches/haven-reformed-church.html"},"hl":["First Head","Second Head","Third/Fourth Head","Fifth Head"]};var CH=D.c,ROWS=D.r,S=D.s,CU=D.cu,HA=D.ha,HL=D.hl;
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function dnice(n,ap){var s=String(n);if(s.length!==8)return '';var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return(ap?'\u2248 ':'')+M[+s.slice(4,6)-1]+' '+(+s.slice(6))+', '+s.slice(0,4);}
+function mk(r,o){
+  o=o||{};var card=el('div','rc'),top=el('div','rtop');
+  top.appendChild(el('span','rd',dnice(r[0],r[7])));
+  if(o.church){var c=el('span','rch');if(o.churchUrl&&o.churchUrl[r[1]]){var a=el('a',null,CH[r[1]]);a.href=o.churchUrl[r[1]];c.appendChild(a);}else c.textContent=CH[r[1]];top.appendChild(c);}
+  card.appendChild(top);
+  var t=el('div','rt');
+  if(r[3]){var a2=el('a',null,r[2]||'(untitled)');a2.href=r[3];a2.target='_blank';a2.rel='noopener';t.appendChild(a2);}else t.textContent=r[2]||'(untitled)';
+  if(!r[6])t.appendChild(el('span','tag','other upload'));
+  card.appendChild(t);
+  if(o.pastor!==false&&r[4])card.appendChild(el('div','rm','Pastor: '+r[4]));
+  if(r[5]){var d=el('div','rm','Scripture: ');d.appendChild(el('span','scr',r[5]));card.appendChild(d);}
+  return card;
+}
+
+var chs=$('chsel'),incl=$('incl'),tabs=$('tabs'),gridBox=$('grid'),res=$('results'),st={s:0,n:-1},shown=40;
+for(var i=0;i<CH.length;i++){var o=el('option',null,CH[i]);o.value=i;chs.appendChild(o);}
+function ok(r){return(incl.checked||r[6])&&(chs.value===''||r[1]===+chs.value);}
+var KEY=['hc','bc','cd','bel'];
+function code(k){return S[k][0].toLowerCase();}
+function tally(){
+  var t=S.map(function(){return{all:0,n:{}};});
+  for(var i=0;i<ROWS.length;i++){var r=ROWS[i];if(!ok(r))continue;var seen={};
+    r[8].forEach(function(h){var s=Math.floor(h/100000),n=h%100000;t[s].n[n]=(t[s].n[n]||0)+1;if(!seen[s]){seen[s]=1;t[s].all++;}});}
+  return t;
+}
+function btn(label,n,on,fn,cls){var b=el('button','pb'+(cls?' '+cls:''));b.type='button';b.appendChild(el('span','pl',label));b.appendChild(el('span','pn',n==null?'':String(n)));if(n===0)b.disabled=true;if(on)b.className+=' on';b.addEventListener('click',fn);return b;}
+function hashOf(){var h='#'+code(st.s);if(st.n===0)h+='/u';else if(st.n>0)h+='/'+st.n;return h;}
+function go(s,n,noscroll){st.s=s;st.n=n;shown=40;history.replaceState(null,'',hashOf());draw();if(!noscroll&&n!==-1)res.scrollIntoView({behavior:'smooth',block:'start'});}
+function drawTabs(t){
+  tabs.textContent='';
+  S.forEach(function(s,k){tabs.appendChild(btn(s[1],t[k].all,st.s===k,function(){go(k,-1,true);},''));});
+}
+function drawGrid(t){
+  gridBox.textContent='';var k=st.s,c=S[k][0],cnt=t[k].n;
+  gridBox.appendChild(el('h2',null,S[k][1]+': pick '+(c==='HC'?'a Lord\u2019s Day':c==='BC'?'an article':c==='CD'?'a head or article':'a section')));
+  var g=el('div','grid hd');
+  g.appendChild(btn('All',t[k].all,st.n===-1,function(){go(k,-1,true);},'wide'));
+  g.appendChild(btn('Unnumbered',cnt[0]||0,st.n===0,function(){go(k,0);},'wide'));
+  if(c==='HC'||c==='BC'){var mx=c==='HC'?52:37;for(var n=1;n<=mx;n++)(function(n){g.appendChild(btn(String(n),cnt[n]||0,st.n===n,function(){go(k,n);}));})(n);gridBox.appendChild(g);}
+  else if(c==='CD'){gridBox.appendChild(g);for(var h=1;h<=4;h++){(function(h){gridBox.appendChild(el('div','sub',HL[h-1]));var gg=el('div','grid hd');gg.appendChild(btn('Head',cnt[h*100]||0,st.n===h*100,function(){go(k,h*100);}));for(var a=1;a<=HA[h-1];a++)(function(a){gg.appendChild(btn(String(a),cnt[h*100+a]||0,st.n===h*100+a,function(){go(k,h*100+a);}));})(a);gridBox.appendChild(gg);})(h);}}
+  else gridBox.appendChild(g);
+}
+function label(){var c=S[st.s][0];if(st.n===-1)return S[st.s][1]+' \u2014 all sermons';if(st.n===0)return S[st.s][1]+' \u2014 named without a number';
+  if(c==='HC')return 'Lord\u2019s Day '+st.n;if(c==='BC')return 'Belgic Confession, Article '+st.n;
+  if(c==='CD'){var h=Math.floor(st.n/100),a=st.n%100;return 'Canons of Dort, '+HL[h-1]+(a?', Article '+a:' (head)');}return S[st.s][1];}
+function drawResults(){
+  res.textContent='';var list=[];
+  for(var i=0;i<ROWS.length;i++){var r=ROWS[i];if(!ok(r))continue;
+    for(var j=0;j<r[8].length;j++){var s=Math.floor(r[8][j]/100000),n=r[8][j]%100000;if(s===st.s&&(st.n===-1||n===st.n)){list.push(r);break;}}}
+  res.appendChild(el('h2',null,label()+' \u2014 '+list.length+' sermon'+(list.length===1?'':'s')));
+  var n=Math.min(list.length,shown);
+  for(var i2=0;i2<n;i2++){var c=mk(list[i2],{church:true,churchUrl:CU});c.appendChild(el('div','ev',list[i2][9]));res.appendChild(c);}
+  if(list.length>n){var m=el('button','more','Show more ('+(list.length-n)+' left)');m.type='button';m.addEventListener('click',function(){shown+=40;drawResults();});res.appendChild(m);}
+  if(!list.length)res.appendChild(el('p','hint','No sermons match these filters.'));
+}
+function draw(){var t=tally();drawTabs(t);drawGrid(t);drawResults();}
+function fromHash(){
+  var p=(location.hash||'').replace(/^#/,'').split('/');st.s=0;st.n=-1;
+  for(var k=0;k<S.length;k++)if(code(k)===p[0])st.s=k;
+  if(p[1]==='u')st.n=0;else if(/^\d+$/.test(p[1]||''))st.n=+p[1];
+  shown=40;draw();
+}
+incl.addEventListener('change',function(){shown=40;draw();});chs.addEventListener('change',function(){shown=40;draw();});
+window.addEventListener('hashchange',fromHash);fromHash();
+</script>
+<script src="scripture-links.js?v=3cb7cfd6" defer></script>
+</body>
+</html>
