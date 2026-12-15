@@ -150,3 +150,11 @@ Code: scripts/pages_common.py (gc_snippet, GC_TAG, page()), scripts/sermon_pages
 Set "enable_goatcounter": false in network.json, rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. Every page returns byte-identical to before (no script). Weekly rebuilds use the same flag, so they keep it off.
 ### Full undo of the code
 Copy the files from backups/goatcounter-2026-12-15/ back over scripts/ (and the config file), rebuild and push. Past visit data stays in the GoatCounter account (delete the site there if wanted).
+
+## Page search box (added Dec 15 2026): flag and how to undo
+What it adds: one search box (id psq) at the top of the church pages (churches/<slug>.html), preachers.html, confessions.html and series.html. It searches only the sermons listed on that page by title, Bible passage ("John 3", "Jn 3:16", "Romans") and song title, in the browser, from data already on the page (the song titles are added to the page as a small list). New file on the site: page-search.js. METADATA ONLY: no transcripts, captions or transcript data, no Pagefind calls; the shared transcript code in pages_common.py is never switched on here because this network's build has no transcript data (tx is None). scripts/check_isolation.py and scripts/guard.py still pass.
+Flag in network.json: "enable_page_search": true|false.
+### Turn it off
+Set "enable_page_search": false in network.json, rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. Every page returns byte-identical to before (apart from the build time) and page-search.js is removed. Weekly rebuilds use the same flag.
+### Full undo of the code
+Copy the files from backups/page-search-2026-12-15/ back over scripts/ (pages_common.py, church_pages.py, preacher_pages.py, confessions_index.py, series_pages.py, sermon_pages.py, site_extras.py) and network.json, rebuild and push. These seven files are identical copies of the Harvest ones; restore both networks together if you undo the code.
