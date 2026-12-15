@@ -30,3 +30,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;min-height:4
 .txbody a.tl{color:inherit;text-decoration:none;border-radius:3px}
 .txbody a.tl:hover{background:var(--soft)}
 .txbody .tsb{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;margin-right:6px}
+.sgl{list-style:none;margin:0;padding:0}
+.sgl li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.sgt{font:inherit;font-size:.85rem;font-weight:700;margin-left:8px;padding:4px 12px;min-height:36px;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);cursor:pointer}
+.sgt.ap{border-style:dashed}

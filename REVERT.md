@@ -176,3 +176,12 @@ Flags in network.json: "enable_corrections_overlay": true|false and "enable_corr
 Link only: set "enable_corrections_link": false. Overlay only: set "enable_corrections_overlay": false (corrections stop applying and hidden sermons come back). Then rebuild (bash scripts/weekly.sh, or venv/bin/python scripts/build_site.py) and push the site repo. With both off every page is byte-identical to before (apart from the build time). Weekly rebuilds use the same flags. To undo one correction instead: python3 scripts/apply_correction.py remove --id cor-... and rebuild.
 ### Full undo of the code
 Copy the files from backups/corrections-2026-12-15/ back over scripts/ (build_site.py, pages_common.py, church_pages.py, sermon_pages.py, site_extras.py, series_index.py) and network.json, delete scripts/corrections_lib.py, apply_correction.py, why_missing.py, build_official_contacts.py and the corrections/ folder if you also want the data gone, rebuild and push. pages_common.py, church_pages.py, sermon_pages.py, site_extras.py, series_index.py and corrections_lib.py are identical copies of the other network's; restore both networks together.
+
+
+## Song pages (flag enable_song_pages, added 2026-12-15)
+What it does: songs.html (every song title A-Z with how many services sang it, and a filter box) and songs/<slug>.html (every service that lists the song, newest first, with church and date, linking to the sermon page). Song titles on sermon pages and on the main-page cards (site_template/app.js, patched at build time) link to the song page. Titles are combined only when identical after ignoring case, accents and punctuation. Titles only, never lyrics; METADATA ONLY, no transcripts and no song times on this network. Song pages are in the sitemap and carry the GoatCounter snippet and the "Send a correction" link.
+Flag in network.json: "enable_song_pages": true|false.
+### Turn it off
+Set "enable_song_pages": false in network.json, rebuild (venv/bin/python scripts/build_site.py, or bash scripts/weekly.sh) and push the site repo. Every page returns byte-identical to before (apart from the build time; verified 2026-12-15) and songs.html / songs/ are removed.
+### Full undo of the code
+Copy the files from backups/timestamps-songpages-2026-12-15/ back over scripts/ (pages_common.py, sermon_pages.py, site_extras.py, build_site.py) and network.json, delete scripts/song_pages.py, rebuild and push. pages_common.py, sermon_pages.py, site_extras.py and song_pages.py are identical copies of the Harvest ones; restore both networks together.
