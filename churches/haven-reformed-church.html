@@ -37,10 +37,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .rtop{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.84rem;color:var(--muted)}.rd{font-variant-numeric:tabular-nums}
 .rt{font-weight:600;margin:2px 0;overflow-wrap:anywhere}.rm{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
 .hint{color:var(--muted);font-size:.92rem}
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
 button.more{font:inherit;cursor:pointer;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);margin:6px 0}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:10px 20px 30px}
 @media (max-width:700px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(3,1fr)}.grid.ch{grid-template-columns:repeat(5,1fr)}}
 
+.det{margin-left:8px;font-size:.78rem;font-weight:600;white-space:nowrap}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .nav a{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;min-height:40px}
 .nav a.cur{background:#fff;color:var(--accent)}
@@ -60,6 +62,19 @@ table.tbl th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;colo
 table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .rch a{color:inherit}
+details.tx{margin-top:6px}
+details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inline-block;min-height:32px;padding:4px 0}
+.txbody{white-space:pre-wrap;max-height:420px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+.txnote{font-size:.78rem;color:var(--muted);margin-top:4px}
+.txbody a.tl{color:inherit;text-decoration:none;border-radius:3px;-webkit-tap-highlight-color:rgba(138,90,43,.18)}
+.txbody a.tl:hover,.txbody a.tl:focus-visible{background:var(--soft);text-decoration:underline dotted}
+.txbody .tsb{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:1px}
+.ser{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+.ser>summary{cursor:pointer;padding:10px 12px;min-height:44px;display:flex;flex-direction:column;gap:2px}
+.ser>summary .rm{font-size:.82rem}
+.sl{margin:0;padding:4px 12px 12px 30px}
+.sl li{padding:5px 0;border-top:1px solid var(--line)}
+.sl .rd{display:inline-block;min-width:5.6rem;color:var(--muted);font-size:.8rem}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tabs .pb{flex:1 1 150px;min-height:52px}
 .grid.hd{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
@@ -73,7 +88,7 @@ table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
 <h1>Haven Reformed Church</h1>
 <div class="stats"><b>0</b> sermons</div>
 <a class="back" href="../">← Back to the sermon archive</a>
-<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html" class="cur" aria-current="page">Churches</a><a href="../confessions.html">Reformed standards</a></nav>
+<nav class="nav" aria-label="Archive pages"><a href="../passages.html">Bible passages</a><a href="../preachers.html">Preachers</a><a href="../churches.html" class="cur" aria-current="page">Churches</a><a href="../series.html">Series</a><a href="../confessions.html">Reformed standards</a></nav>
 </div></header>
 <main class="wrap">
 <p class="links"><a href="https://www.haven-church.org/" target="_blank" rel="noopener">Website</a></p><p class="kv">Kalamazoo, MI</p><p class="kv">Wix site says services are &quot;in person and online&quot; but links no sermon video/audio feed in its HTML. Candidate YouTube channel is unverified; not collected until confirmed.</p><h2>Sermons</h2><p class="hint">No sermons from this church are in the archive yet.</p>

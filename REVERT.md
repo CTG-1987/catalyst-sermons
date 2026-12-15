@@ -104,3 +104,20 @@ Restore scripts/build_site.py and scripts/bible_passages.py from there, delete s
 enrichment/preacher_aliases.json, remove the four flags, rebuild, then in the site repo delete preachers.html churches.html churches/ confessions.html scripture-links.js and publish.
 Files changed in build_site.py: a per-entry list _recs.append(...) in the rows loop, one try-block before the Bible passage block (calls site_extras.run), two arguments to
 bible_passages.build_page, the extra link row (PG_LINK) and a script tag added to index.html just before it is written.
+
+
+---
+
+## Series pages, per-sermon pages, git-size check (added Dec 15 2026): flags and how to undo
+
+Flags in network.json (each off = nothing is written and the files are deleted on the next build):
+  "enable_series_pages": true  -> series.html + "Series:" tags/links (explicit series text only; per church; never guessed)
+  "enable_sermon_pages": true  -> s/<slug>.html for every regular sermon (about 9,950 small files), sermon-page.css/.js, sitemap.xml, robots.txt, and the "Details" links. OFF removes them all.
+Slug: the YouTube video id for yt: ids, otherwise x + the first 9 hex characters of sha1(sermon id). Pages contain no build time (a rebuild changes only pages whose data changed). Metadata only: no transcripts or captions anywhere;
+the player is a tap-to-load youtube-nocookie embed. scripts/weekly.sh (build_site.py) regenerates them and git add -A stages deletions.
+Git size: scripts/site_git_trim.py (Harvest-style) is called at the end of weekly.sh. It only REPORTS the .git size unless network.json has "git_trim_enabled": true (then, above git_trim_mb = 400, it squashes history older than the
+newest git_keep_commits = 5 commits into one base commit, keeps a bundle backup in backups/, verifies the files are identical and force-pushes). Left OFF because the user's force-push approval so far covers the Harvest site repo only.
+Turn off pages: set the flag(s) false, rebuild + publish as above. Full undo: backups/series-sermon-pages-2026-12-15/ holds the previous scripts/, site_template/, network.json and docs; restore, delete series_index.py series_pages.py
+sermon_pages.py site_git_trim.py, remove the flags and the last two lines of weekly.sh, rebuild, delete s/ series.html sermon-page.* sitemap.xml robots.txt in the site repo.
+Changes in build_site.py: _SP_ON + pages_common import, slug appended to each row (dropped from the data file unless it cannot be derived from the YouTube url), 'id','prec','songs' added to _recs, extra argument to site_extras.run, META 'sp'.
+site_template/app.js + style.css: Details link. NOTE: pages_common.py still contains the shared transcript-viewer code (used by Harvest only); it is never written for Catalyst (no transcript data is passed) and the guard check passes.
