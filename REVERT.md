@@ -61,3 +61,16 @@ To drop one church: set its switch to false and rebuild. To drop only the Spotif
 and the rockford_spotify() call in scripts/bulletin_songs_collect.py, then run bulletin_songs_collect.py --rematch-only and rebuild.
 Orchard Hill bulletins were checked and NOT used: no song lists, and the "Bible Reading" line often differs from the sermon passage.
 
+
+
+---
+
+## Bible passage browsing (added Dec 2026): flag and how to undo
+
+Flag in `network.json`: `"enable_bible_passages": true`. Metadata only; nothing here touches transcripts, captions or the guard.
+- What it does: `scripts/build_site.py` writes `passages.html` into the site folder (pick a book, then a chapter; every sermon touching it across all churches, counts per book and chapter, an "other" list for unclear lines)
+  and adds a "Browse by Bible passage" link to the header of `index.html` (placeholder `%%PGLINK%%` in `site_template/index.html`). It uses the same rows as the main page, so bulletin scripture fills are included, and is rebuilt on every build (`scripts/weekly.sh` already runs the build and `git add -A`).
+- Parser and page generator: `scripts/bible_passages.py` (standard library only, no network, identical to the copy in Harvest). Anything unclear goes to "other" and is never guessed.
+- Undo: set the flag to false (or delete the key) and rebuild: `cd /workspace/catalyst-sermons && venv/bin/python scripts/build_site.py`. The build deletes `passages.html` and the header link; then commit and push the site repo (`git add -A && git commit -m "Remove passages page" && git push origin main`).
+- Files changed: `scripts/build_site.py` (one block after the years list, one line in the template replacements, one write after index.html), `site_template/index.html` (one placeholder line), `network.json` (flag). Backups from just before: `backups/passages-features-2026-12-14/`.
+- Visitor-facing summary of the whole site: `/workspace/catalyst-sermons/FEATURES.md`.
