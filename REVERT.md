@@ -121,3 +121,16 @@ Turn off pages: set the flag(s) false, rebuild + publish as above. Full undo: ba
 sermon_pages.py site_git_trim.py, remove the flags and the last two lines of weekly.sh, rebuild, delete s/ series.html sermon-page.* sitemap.xml robots.txt in the site repo.
 Changes in build_site.py: _SP_ON + pages_common import, slug appended to each row (dropped from the data file unless it cannot be derived from the YouTube url), 'id','prec','songs' added to _recs, extra argument to site_extras.run, META 'sp'.
 site_template/app.js + style.css: Details link. NOTE: pages_common.py still contains the shared transcript-viewer code (used by Harvest only); it is never written for Catalyst (no transcript data is passed) and the guard check passes.
+
+
+---
+
+## Clickable confession references (added Dec 15 2026): flag and how to undo
+
+Flag: "enable_confession_links": true (Harvest: enrichment/pilot_config.json; Catalyst: network.json). Off = confession-links.js is deleted on the next build and the references go back to plain text / plain links to confessions.html.
+Code: scripts/confession_links.py (writes confession-links.js; the page-number table is inside it), the "Standards:" chips in pages_common.py (cards), sermon_pages.py (chips + description), confessions_index.py (Great Lakes Catechism detection, .ev text scanned).
+Source: the five PDFs on https://arc21.org/creeds-confessions (https://arc21.org/s/HeidelbergCatechism.pdf, BelgicConfession.pdf, CanonsofDordt.pdf, Belhar-Confession_1986.pdf, great_lakes_catechism_on_marriage_and_sexuality_update-2.pdf),
+downloaded Dec 15 2026 to /workspace/people-church-work/arc/. They are the CRC/RCA edition (Heidelberg 49 pages, Belgic 44, Canons of Dort 31) and the Belhar (4) / Great Lakes (7) documents; the PDFs carry no copyright page, but they are modern
+copyrighted translations/works, so NO standard text is stored or shown: the site only links to ARC's PDF at #page=N and states the page number. Page numbers are physical PDF pages found by scanning each PDF
+(Lord's Day headings, "N Q." markers, "Article N", Canons "The ... Main Point" headings). To refresh after ARC replaces a PDF: re-download, re-run the scan (scripts in /workspace/people-church-work/pagemap2.py + mk_cl.py), and rebuild.
+Great Lakes Catechism is detected only when named ("Great Lakes Catechism").
