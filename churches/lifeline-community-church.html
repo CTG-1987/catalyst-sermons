@@ -128,7 +128,7 @@ function draw(){
   if(list.length>n){var m=el('button','more','Show more ('+(list.length-n)+' left)');m.type='button';m.addEventListener('click',function(){shown+=60;draw();});box.appendChild(m);}
 }
 incl.addEventListener('change',function(){shown=40;draw();});draw();
-var SG={"gV1S0wys2DM":["Joy To The World","The First Noel","Shout To The Lord"]};
+var SG={"gV1S0wys2DM":["Joy To The World","The First Noel","Shout To The Lord"],"ewyTnMqmJZM":["God You Reign","Word of God Speak"],"i1qGzP2Zq_M":["Great Is Your Faithfulness","Lord I Need You"],"z5swrvANU-c":["One Thing Remains (Your Love Never Fails)","The Heart of Worship"],"GbEy4xiNeUE":["Our God","Agnus Dei"],"7w6-XEpwKaI":["Amazed","Breathe"],"jBFNEbFdsW4":["Enough","Do It Again"],"VlxC3Mh_zhM":["Overcome","Shout To The Lord"],"oROD17pTaqA":["You Are My King (Amazing Love)","Good Good Father"],"ypbUkoeiZyI":["Open The Eyes Of My Heart","How Great Is Our God"],"N1A31Ap_H8o":["Build My Life"],"DoJmICYVnBs":["Mighty To Save","Rescue"],"FYTGCEVMO_g":["Hosanna (Praise is Rising)"],"c_QK7-fZU3Q":["Way Maker","We Fall Down"]};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 </script>

@@ -13,3 +13,10 @@ if(s)s.addEventListener('click',function(){var u=s.getAttribute('data-u'),d={tit
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){s.textContent='Link copied';setTimeout(function(){s.textContent='Share this sermon';},2000);});}
   else{window.prompt('Copy this link',u);}});
 })();
+/* Song and sermon times (flag enable_service_timestamps): buttons with data-seek play the video from that moment; ?t=<seconds>, #sermon or #song-N open the page there. */
+(function(){
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-seek]');if(b&&window.TXSEEK){e.preventDefault();window.TXSEEK(+b.getAttribute('data-seek'));}});
+var q=/[?&]t=(\d+)/.exec(location.search),h=location.hash,s=null,el=null;
+if(q)s=+q[1];else if(h==='#sermon'||/^#song-\d+$/.test(h)){el=document.getElementById(h.slice(1));if(el&&el.hasAttribute('data-seek'))s=+el.getAttribute('data-seek');}
+if(s!==null&&window.TXSEEK)window.TXSEEK(s);
+})();
