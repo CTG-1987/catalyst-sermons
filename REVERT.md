@@ -266,3 +266,8 @@ What it does: sermon pages show "Jump to sermon" (the same button Harvest uses) 
 Set "enable_chapter_sermon_starts": false in network.json, rebuild, push (flag off = byte-identical apart from build time, verified).
 ### Full undo of the code
 Delete that block, change "dict({...}, **_CHAP_EXTRA)" in the site_extras.run call back to the plain dict, restore the PC.TS line from backups/api-features-2026-12-15/site_extras.py only if Harvest is undone too (the two copies must stay identical), remove the flag line, rebuild, push.
+
+## Review-only files: playlist series candidates and missing channel videos (flags enable_playlist_series and enable_missing_services, both false; added 2026-12-15)
+What it does: nothing on the site. The flags exist in the config set to false and no build code reads them; the data files are enrichment/playlist_series_candidates.json and enrichment/missing_services_candidates.json (review copies in /workspace/api-metadata-work/series_review.* and missing_services_review.*). Output is byte-identical with them present.
+### Undo
+Remove the two flag lines from the config and delete the two enrichment files if wanted. No rebuild needed.
