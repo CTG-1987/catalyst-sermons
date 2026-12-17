@@ -98,6 +98,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 .calnav button{min-width:48px;font-weight:700;color:var(--link,#7a4a1e);cursor:pointer}
 .calnav button:disabled{opacity:.35;cursor:default}
 .calnav select{flex:1 1 110px;max-width:200px}
+.calnav select.calchurch{flex:1 1 220px;max-width:100%;min-width:0}
 .calnav .today{margin-left:auto;font-size:.9rem}
 .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calg .wd{text-align:center;font-size:.75rem;font-weight:700;color:var(--muted,#6f665c);text-transform:uppercase;padding:4px 0}
@@ -123,8 +124,8 @@ details.calgrp>summary{cursor:pointer;padding:12px 2px;min-height:44px}details.c
 details.calgrp[open]{padding-bottom:4px}
 @media (max-width:480px){.calbox{padding:6px}.calg{gap:3px}.calg .cd{min-height:48px;border-radius:8px}.calnav .today{margin-left:0}}
 </style>
-<p>Pick a date to see every church’s sermon that day. Highlighted dates have sermons; the small number is how many. The calendar opens on the most recent Sunday with sermons. Use the arrows or the month and year lists to move around, and share a date with a link like <span style="white-space:nowrap">calendar.html#2026-12-13</span>.</p>
-<div class="calbox"><div class="calnav"><button type="button" id="calp" aria-label="Previous month">‹</button><label class="vh" for="calm" style="position:absolute;left:-9999px">Month</label><select id="calm" aria-label="Month"></select><label class="vh" for="caly" style="position:absolute;left:-9999px">Year</label><select id="caly" aria-label="Year"></select><button type="button" id="caln" aria-label="Next month">›</button></div><div class="calg" id="calg" role="group" aria-label="Month calendar"></div><label class="calopt" for="calincl"><input type="checkbox" id="calincl"> Include upcoming &amp; other uploads</label></div>
+<p>Pick a date to see every church’s sermon that day. Highlighted dates have sermons; the small number is how many. The calendar opens on the most recent Sunday with sermons. Use the arrows or the month and year lists to move around, and share a date with a link like <span style="white-space:nowrap">calendar.html#2026-12-13</span>. The church list shows one church only.</p>
+<div class="calbox"><div class="calnav"><button type="button" id="calp" aria-label="Previous month">‹</button><label class="vh" for="calm" style="position:absolute;left:-9999px">Month</label><select id="calm" aria-label="Month"></select><label class="vh" for="caly" style="position:absolute;left:-9999px">Year</label><select id="caly" aria-label="Year"></select><button type="button" id="caln" aria-label="Next month">›</button><label class="vh" for="calchurch" style="position:absolute;left:-9999px">Church</label><select id="calchurch" class="calchurch" aria-label="Church"><option value="">All churches</option><option value="community-reformed-church-zeeland">Community Reformed Church (Zeeland)</option><option value="coopersville-reformed-church">Coopersville Reformed Church</option><option value="corinth-reformed-church">Corinth Reformed Church</option><option value="discovering-christ-church">Discovering Christ Church</option><option value="fellowship-reformed-church-hudsonville">Fellowship Reformed Church (Hudsonville)</option><option value="fellowship-reformed-church-muskegon">Fellowship Reformed Church (Muskegon)</option><option value="first-reformed-church-fremont">First Reformed Church (Fremont)</option><option value="first-reformed-church-grand-haven">First Reformed Church (Grand Haven)</option><option value="first-reformed-church-portage">First Reformed Church (Portage)</option><option value="forest-grove-reformed-church">Forest Grove Reformed Church</option><option value="fourth-reformed-church">Fourth Reformed Church</option><option value="grace-of-god-international-mission-church">Grace of God International Mission Church</option><option value="hager-park-church">Hager Park Church</option><option value="haven-reformed-church">Haven Reformed Church</option><option value="jamestown-reformed-church">Jamestown Reformed Church</option><option value="lifeline-community-church">Lifeline Community Church</option><option value="orchard-hill-reformed-church">Orchard Hill Reformed Church</option><option value="remembrance-reformed-church">Remembrance Reformed Church</option><option value="rockford-reformed-church">Rockford Reformed Church</option><option value="spring-valley-reformed-church">Spring Valley Reformed Church</option><option value="the-table-church">The Table Church</option><option value="trinity-reformed-church">Trinity Reformed Church</option><option value="vriesland-reformed-church">Vriesland Reformed Church</option></select></div><div class="calg" id="calg" role="group" aria-label="Month calendar"></div><label class="calopt" for="calincl"><input type="checkbox" id="calincl"> Include upcoming &amp; other uploads</label></div>
 <noscript><p>The calendar needs JavaScript. The most recent Sunday is listed below.</p></noscript>
 <section class="calday" id="callist" aria-live="polite"><h2>Sunday, Dec 13, 2026</h2>
 <p class="cnt">26 sermons from 21 churches</p>
@@ -145,13 +146,24 @@ var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WL=['Sunday','Monday','Tuesda
 var grid=document.getElementById('calg'),mSel=document.getElementById('calm'),ySel=document.getElementById('caly'),prevB=document.getElementById('calp'),nextB=document.getElementById('caln'),
     inc=document.getElementById('calincl'),list=document.getElementById('callist'),pdB=document.getElementById('calpd'),ndB=document.getElementById('calnd');
 var keys=Object.keys(DAYS).sort(),incOn=false;
+// church list ("All churches" = -1): filters the grid counts and the list of the selected date; kept in the URL as ?church=<slug>
+var chSel=document.getElementById('calchurch'),chOn=-1;
+function chSlug(i){return (CS&&CS[i])?CS[i]:String(i);}
+function chFromUrl(){var q='';try{q=new URLSearchParams(location.search).get('church')||'';}catch(x){var m=/[?&]church=([^&#]*)/.exec(location.search);q=m?decodeURIComponent(m[1]):'';}
+  if(!q)return -1;for(var i=0;i<CH.length;i++){if(chSlug(i)===q)return i;}return -1;}
+function chUrl(){var u=location.pathname+(chOn>=0?'?church='+encodeURIComponent(chSlug(chOn)):'')+(sel?'#'+iso(sel):location.hash);
+  if(u!==location.pathname+location.search+location.hash){try{history.replaceState(null,'',u);}catch(x){}}}
+function fillChurches(){if(!chSel)return;chSel.textContent='';var a=el('option',null,'All churches');a.value='';chSel.appendChild(a);
+  var ix=[];for(var i=0;i<CH.length;i++)ix.push(i);ix.sort(function(x,y){return CH[x].localeCompare(CH[y])||(x-y);});
+  ix.forEach(function(i){var o=el('option',null,CH[i]);o.value=chSlug(i);o.setAttribute('data-i',i);chSel.appendChild(o);});}
+function showChurch(){if(!chSel)return;chSel.value=chOn>=0?chSlug(chOn):'';}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function pad(n){return (n<10?'0':'')+n;}
 function iso(k){return k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6,8);}
 function dt(k){return new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));}
 function key(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
 function nice(k){var d=dt(k);return WL[d.getDay()]+', '+MS[d.getMonth()]+' '+(+k.slice(6,8))+', '+k.slice(0,4);}
-function vis(k){var a=DAYS[k]||[],o=[];for(var i=0;i<a.length;i++){if(incOn||a[i][6])o.push(a[i]);}return o;}
+function vis(k){var a=DAYS[k]||[],o=[];for(var i=0;i<a.length;i++){if((incOn||a[i][6])&&(chOn<0||a[i][0]===chOn))o.push(a[i]);}return o;}
 function visKeys(){return keys.filter(function(k){return vis(k).length>0;});}
 function srcLabel(u){return /(?:youtube\.com|youtu\.be)\//.test(u||'')?'YouTube':'Source';}
 function slugOf(e){if(!SPON)return '';if(e[4])return e[4];if(!e[6])return '';var m=/[?&]v=([\w-]{11})/.exec(e[5]||'');return m?m[1]:'';}
@@ -164,7 +176,7 @@ function hashKey(){var h=(location.hash||'').replace(/^#/,'');var m=/^(\d{4})-(\
 var sel='',vy=0,vm=0;
 function setMonthOf(k){vy=+k.slice(0,4);vm=+k.slice(4,6)-1;}
 function monthRange(){var vk=visKeys();if(!vk.length)return null;var a=vk[0],b=vk[vk.length-1];return [+a.slice(0,4)*12+(+a.slice(4,6)-1),+b.slice(0,4)*12+(+b.slice(4,6)-1)];}
-function fillPickers(){var r=monthRange();if(!r)return;var y0=Math.floor(r[0]/12),y1=Math.floor(r[1]/12);
+function fillPickers(){var r=monthRange();if(!r){prevB.disabled=true;nextB.disabled=true;return;}var y0=Math.floor(r[0]/12),y1=Math.floor(r[1]/12);
   ySel.textContent='';for(var y=y1;y>=y0;y--){var o=el('option',null,String(y));o.value=y;ySel.appendChild(o);}
   mSel.textContent='';for(var m=0;m<12;m++){var p=el('option',null,MON[m]);p.value=m;mSel.appendChild(p);}
   var cur=vy*12+vm;prevB.disabled=cur<=r[0];nextB.disabled=cur>=r[1];
@@ -199,7 +211,8 @@ function drawList(){list.textContent='';if(!sel){list.appendChild(el('p',null,'N
   var v=vis(sel),h=el('h2',null,nice(sel));h.id='calh';list.appendChild(h);
   var word=incOn?(v.length===1?' entry':' entries'):(v.length===1?' sermon':' sermons');
   var chs={};v.forEach(function(e){chs[e[0]]=1;});var nc=Object.keys(chs).length;
-  list.appendChild(el('p','cnt',v.length?v.length+word+' from '+nc+(nc===1?' church':' churches'):(incOn?'No entries on this date.':'No sermons on this date. Try "Include upcoming & other uploads" or pick a highlighted date.')));
+  if(chOn>=0&&h)h.appendChild(el('small',null,' \u00b7 '+CH[chOn]));
+  list.appendChild(el('p','cnt',v.length?(chOn>=0?v.length+word+' from '+CH[chOn]:v.length+word+' from '+nc+(nc===1?' church':' churches')):(incOn?'No entries on this date.':'No sermons on this date. Try "Include upcoming & other uploads" or pick a highlighted date.')));
   var groups=[],gi={};v.forEach(function(e){if(!(e[0] in gi)){gi[e[0]]=groups.length;groups.push([e[0],[]]);}groups[gi[e[0]]][1].push(e);});
   var fold=v.length>40;
   groups.forEach(function(g){var box;if(fold){box=el('details','calgrp');var sm=el('summary');sm.appendChild(el('b',null,CH[g[0]]));sm.appendChild(el('span','cnt',' '+g[1].length+(g[1].length===1?' sermon':' sermons')));box.appendChild(sm);}
@@ -209,8 +222,8 @@ function drawList(){list.textContent='';if(!sel){list.appendChild(el('p',null,'N
   for(var a=0;a<vk.length;a++){if(vk[a]<sel)pv=vk[a];if(vk[a]>sel&&nx===null)nx=vk[a];}
   pdB.disabled=!pv;ndB.disabled=!nx;pdB.setAttribute('data-k',pv||'');ndB.setAttribute('data-k',nx||'');
   if(window.SL&&SL.scan)try{SL.scan(list);}catch(x){}}
-function go(k,push){sel=k;setMonthOf(k);if(push&&location.hash!=='#'+iso(k)){try{history.replaceState(null,'','#'+iso(k));}catch(x){location.hash=iso(k);}}drawGrid();drawList();}
-function start(){var hk=hashKey();if(hk){sel=hk;}else{sel=defaultKey();if(!sel&&keys.length)sel=keys[keys.length-1];}
+function go(k,push){sel=k;setMonthOf(k);if(push)chUrl();drawGrid();drawList();}
+function start(){fillChurches();chOn=chFromUrl();showChurch();var hk=hashKey();if(hk){sel=hk;}else{sel=defaultKey();if(!sel&&keys.length)sel=keys[keys.length-1];}
   if(!sel){var t=new Date();sel=key(t);}setMonthOf(sel);drawGrid();drawList();}
 grid.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('button.cd'):null;if(b)go(b.getAttribute('data-k'),true);});
 prevB.addEventListener('click',function(){vm--;if(vm<0){vm=11;vy--;}drawGrid();});
@@ -221,6 +234,8 @@ pdB.addEventListener('click',function(){var k=pdB.getAttribute('data-k');if(k)go
 ndB.addEventListener('click',function(){var k=ndB.getAttribute('data-k');if(k)go(k,true);});
 inc.addEventListener('change',function(){incOn=inc.checked;drawGrid();drawList();});
 window.addEventListener('hashchange',function(){var hk=hashKey();if(hk&&hk!==sel){sel=hk;setMonthOf(sel);drawGrid();drawList();}});
+if(chSel)chSel.addEventListener('change',function(){var o=chSel.options[chSel.selectedIndex];chOn=(o&&o.value!=='')?+o.getAttribute('data-i'):-1;chUrl();drawGrid();drawList();});
+window.addEventListener('popstate',function(){var c=chFromUrl();if(c!==chOn){chOn=c;showChurch();drawGrid();drawList();}});
 start();
 })();</script>
 <script src="scripture-links.js?v=3cb7cfd6" defer></script><script src="confession-links.js?v=5d7cf356" data-conf="confessions.html" defer></script>
