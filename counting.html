@@ -13,7 +13,7 @@
 <p id="st" role="status">Checking…</p>
 <button id="b1" type="button">Don’t count my visits</button>
 <button id="b2" class="b2" type="button">Count my visits</button>
-<p class="n">This site counts visits with GoatCounter (no cookies). The setting is saved in this browser only and covers both sermon sites (Harvest and Catalyst), because they share the address ctg-1987.github.io. This page itself is never counted.</p>
+<p class="n">This site counts visits with GoatCounter (no cookies). The setting is saved in this browser only and covers all the ARC network sermon sites (Harvest, Catalyst and the others), because they share the address ctg-1987.github.io. This page itself is never counted.</p>
 <p class="n"><a href="./">← Back to the sermon archive</a></p>
 </main>
 <script>var st=document.getElementById('st');function ls(f){try{return f()}catch(e){return null}}function paint(){var v=ls(function(){return localStorage.getItem('skipgc')});if(v===null&&!ls(function(){localStorage.setItem('gcprobe','1');localStorage.removeItem('gcprobe');return 1})){st.className='';st.textContent='This browser will not save the setting (private browsing?).';return}if(v==='t'){st.className='off';st.textContent='Your visits are NOT counted on this browser.'}else{st.className='on';st.textContent='Your visits ARE counted on this browser.'}}document.getElementById('b1').onclick=function(){ls(function(){localStorage.setItem('skipgc','t')});paint()};document.getElementById('b2').onclick=function(){ls(function(){localStorage.removeItem('skipgc')});paint()};paint();</script>
