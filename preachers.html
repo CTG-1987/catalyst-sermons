@@ -95,7 +95,7 @@ details.tx>summary{cursor:pointer;color:var(--link);font-weight:600;display:inli
 <label for="pq" style="width:100%">Find a preacher <input class="q" type="search" id="pq" placeholder="Name" autocomplete="off"></label>
 <label for="chsel" style="gap:8px">Church <select id="chsel"><option value="">All churches</option></select></label>
 <label for="incl"><input type="checkbox" id="incl"> Include upcoming &amp; other uploads</label>
-<label for="sortsel" style="gap:8px" id="sortlab">Sort <select id="sortsel"><option value="count">Most sermons</option><option value="az">A to Z</option></select></label>
+<label for="sortsel" style="gap:8px" id="sortlab">Sort <select id="sortsel"><option value="az">A to Z</option><option value="count">Most sermons</option></select></label>
 </div>
 <div class="psq" id="psq" hidden></div>
 <section id="view" aria-live="polite"></section>
@@ -132,8 +132,9 @@ var TT={pastor:1,pastors:1,paster:1,pr:1,rev:1,reverend:1,dr:1,chaplain:1,chapli
 function pkey(name){var s=String(name||'').replace(/\s+/g,' ').trim(),p=s.split(' ');while(p.length>1&&TT[p[0].toLowerCase().replace(/^[.,;:]+|[.,;:]+$/g,'')])p.shift();return p.join(' ').toLowerCase();}
 function azOn(){return !!sortsel&&sortsel.value==='az';}
 function cmpStr(x,y){return x<y?-1:x>y?1:0;}
-function saveSort(){try{var u=new URL(location.href);if(azOn())u.searchParams.set('sort','az');else u.searchParams.delete('sort');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
-try{if(sortsel&&new URLSearchParams(location.search).get('sort')==='az')sortsel.value='az';}catch(e){}
+function saveSort(){try{var u=new URL(location.href);if(azOn())u.searchParams.delete('sort');else u.searchParams.set('sort','count');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
+/* A to Z is the default; ?sort=az (older links) also means A to Z; only ?sort=count opens in Most sermons. */
+try{if(sortsel)sortsel.value=(new URLSearchParams(location.search).get('sort')==='count')?'count':'az';}catch(e){if(sortsel)sortsel.value='az';}
 for(var i=0;i<CH.length;i++){var o=el('option',null,CH[i]);o.value=i;chs.appendChild(o);}
 function ok(r){return(incl.checked||r[6])&&(chs.value===''||r[1]===+chs.value);}
 function tally(){var n=P.map(function(){return[0,99999999,0];});for(var k=0;k<ROWS.length;k++){var r=ROWS[k];if(!ok(r))continue;var t=n[r[9]];t[0]++;if(r[0]&&r[0]<t[1])t[1]=r[0];if(r[0]>t[2])t[2]=r[0];}return n;}
