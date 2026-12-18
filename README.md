@@ -2,9 +2,9 @@
 
 Sermon **metadata** archive for the Michigan Catalyst Network of the Alliance of Reformed Churches (ARC).
 
-- Live site: https://ctg-1987.github.io/catalyst-sermons/
+- Live site: https://reformedsermonarchive.org/catalyst-sermons/
 - Repo: https://github.com/CTG-1987/catalyst-sermons (GitHub Pages, branch `main`, root)
-- Sister site: [Harvest Network Sermons (ARC)](https://ctg-1987.github.io/harvest-sermons/)
+- Sister site: [Harvest Network Sermons (ARC)](https://reformedsermonarchive.org/harvest-sermons/)
 
 What is listed: title, date, preacher, scripture, link, short description and church, only as each church publishes them
 (blank when the source doesn't say). Sources: public church websites, YouTube channel RSS feeds and listings, and podcast

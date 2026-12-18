@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ctg-1987.github.io/catalyst-sermons/sitemap.xml
+Sitemap: https://reformedsermonarchive.org/catalyst-sermons/sitemap.xml
