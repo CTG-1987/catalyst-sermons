@@ -120,7 +120,7 @@ function mk(r,o){
   return card;
 }
 function txo(a){var o={};(a||[]).forEach(function(v){o[v]=1;});return o;}
-var SG={};
+var SG={"w9RPTmXxowY":["O Holy Night","Angels from the Realms of Glory"],"VqzRM7HTCIE":["Goodness of God","As the Deer","For the Beauty of the Earth","Come, Ye Thankful People, Come","O Come, All Ye Faithful"],"eXzwO3qTob4":["You Are My All in All","Give Thanks","We Gather Together","Great Is Thy Faithfulness"],"6g9xenTnIrM":["Holy Is the Lord","Revelation Song","Tremble","Now Thank We All Our God"],"copf1uKXBBU":["Be Thou My Vision"],"tlXm_PkkKBc":["This Is My Father's World","It Is Well with My Soul"],"nveIpaWSm8s":["Here I Am to Worship"]};
 window.PSV=function(){var inc=document.getElementById('incl'),o=ROWS.filter(function(r){return r[6]||(inc&&inc.checked);});return{label:'sermons at this church',items:PSROWS(o,{church:false,base:'../',tx:null})};};
 if(typeof draw==='function'){var _d=draw;draw=function(){_d.apply(this,arguments);window.PSR&&window.PSR();};}
 
